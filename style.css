@@ -1,0 +1,159 @@
+/* Body & background */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #000000, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding-top: 40px;
+  margin: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Moving Miffy background */
+.miffy-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* allows clicking through */
+  z-index: 0;
+}
+
+.miffy-bg-face {
+  position: absolute;
+  width: 100px;
+  animation: moveMiffy 15s infinite alternate ease-in-out;
+  opacity: 0.1; /* soft background effect */
+}
+
+@keyframes moveMiffy {
+  0% { top: 0%; left: 0%; transform: rotate(0deg); }
+  25% { top: 10%; left: 80%; transform: rotate(20deg); }
+  50% { top: 60%; left: 60%; transform: rotate(-20deg); }
+  75% { top: 40%; left: 20%; transform: rotate(10deg); }
+  100% { top: 80%; left: 80%; transform: rotate(-10deg); }
+}
+
+/* Main container (made bigger) */
+.main-container {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 25px;
+  width: 600px; /* bigger container */
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.miffy-sticker {
+  width: 100px; /* bigger sticker */
+  margin-bottom: 10px;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 2rem;
+}
+
+/* Input section */
+.input-section {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #333;
+  font-weight: 500;
+  background: #f9f9f9;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ff6347;
+}
+
+button {
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: none;
+  background: #ff6347;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e5533d;
+}
+
+/* Sticky notes container grid */
+.task-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 20px;
+}
+
+/* Sticky note style */
+.sticky-note {
+  background: #fff59d; /* pastel yellow */
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 2px 4px 15px rgba(0,0,0,0.25);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  min-height: 100px;
+}
+
+.sticky-note:hover {
+  transform: translateY(-5px);
+  box-shadow: 4px 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Completed task */
+.sticky-note.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Delete button */
+.delete-btn {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  background: #ff5252;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #ff1744;
+}
+
+/* Small Miffy icon on each note */
+.sticky-note img.miffy-icon {
+  width: 25px;
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+}
